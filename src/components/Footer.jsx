@@ -1,41 +1,48 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { BsShareFill, BsInstagram, BsYoutube, BsCheckCircle, BsExclamationCircle } from 'react-icons/bs';
 import { useState } from 'react';
-
+import { subscribe } from "../service/subscribe.service";
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscriptionStatus, setSubscriptionStatus] = useState(null); // 'success', 'error', 'loading', null
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    
-    if (!email || !email.includes('@')) {
-      setSubscriptionStatus('error');
-      setIsAnimating(true);
-      setTimeout(() => {
-        setIsAnimating(false);
-        setTimeout(() => setSubscriptionStatus(null), 300);
-      }, 2000);
-      return;
-    }
 
-    setSubscriptionStatus('loading');
-    
-    // Simulate API call
+const handleSubscribe = async (e) => {
+  e.preventDefault();
+
+  if (!email || !email.includes('@')) {
+    setSubscriptionStatus('error');
+    setIsAnimating(true);
     setTimeout(() => {
-      setSubscriptionStatus('success');
-      setIsAnimating(true);
-      setEmail('');
-      
-      // Reset after showing success message
-      setTimeout(() => {
-        setIsAnimating(false);
-        setTimeout(() => setSubscriptionStatus(null), 300);
-      }, 2000);
-    }, 1500);
-  };
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 300);
+    }, 2000);
+    return;
+  }
 
+  setSubscriptionStatus('loading');
+
+  try {
+    await subscribe(email);         // ← real API call
+    setSubscriptionStatus('success');
+    setIsAnimating(true);
+    setEmail('');
+    setTimeout(() => {
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 300);
+    }, 2000);
+  } catch (err) {
+    setSubscriptionStatus('error' ,err);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 300);
+    }, 2000);
+  }
+};
   return (
     <footer className="bg-rose-400/2 border-t border-[#c2185b]/5">
       <div className="max-w-7xl mx-auto px-6 py-12">
@@ -92,7 +99,7 @@ export default function Footer() {
               ].map((item) => (
                 <li key={item.label}>
                   <Link
-                    to={item.path}
+                    href={item.path}
                     className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     {item.label}

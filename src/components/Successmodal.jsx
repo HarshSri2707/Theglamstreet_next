@@ -15,7 +15,7 @@ const SuccessModal = ({ isOpen, onClose }) => {
         />
 
         {/* Heading */}
-        <p className="text-xl font-bold text-[#292B97] mb-3">
+        <p className="text-xl font-bold text-[#C2185B] mb-3">
         Your Response has been submitted, <br/>
         Our team will contact you shortly.
         </p>
@@ -23,7 +23,7 @@ const SuccessModal = ({ isOpen, onClose }) => {
         {/* Continue Button */}
         <button
           onClick={onClose}
-          className="w-full bg-gradient-to-r from-[#292B97] to-[#6466B6] text-white py-3 rounded-full hover:brightness-110 transition font-medium"
+          className="w-full bg-gradient-to-r from-[#C2185B] to-[#6466B6] text-white py-3 rounded-full hover:brightness-110 transition font-medium"
         >
           Continue
         </button>

@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-
+import { subscribe } from "../service/subscribe.service";
 function useReveal(ref, threshold = 0.12) {
   useEffect(() => {
     if (!ref.current) return;
@@ -26,37 +26,44 @@ export const InnerCircleSection = () => {
   const [subscriptionStatus, setSubscriptionStatus] = useState(null); // 'success', 'error', 'loading', null
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    
-    if (!email || !email.includes('@')) {
-      setSubscriptionStatus('error');
-      setIsAnimating(true);
-      setTimeout(() => {
-        setIsAnimating(false);
-        setTimeout(() => setSubscriptionStatus(null), 300);
-      }, 2000);
-      return;
-    }
 
-    setSubscriptionStatus('loading');
-    
-    // Simulate API call
+
+const handleSubscribe = async (e) => {
+  e.preventDefault();
+
+  if (!email || !email.includes('@')) {
+    setSubscriptionStatus('error');
+    setIsAnimating(true);
     setTimeout(() => {
-      setSubscriptionStatus('success');
-      setIsAnimating(true);
-      setEmail('');
-      
-      // Reset after showing success message
-      setTimeout(() => {
-        setIsAnimating(false);
-        setTimeout(() => setSubscriptionStatus(null), 3000);
-      }, 2500);
-    }, 1500);
-  };
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 300);
+    }, 2000);
+    return;
+  }
 
+  setSubscriptionStatus('loading');
+
+  try {
+    await subscribe(email);         // ← real API call
+    setSubscriptionStatus('success');
+    setIsAnimating(true);
+    setEmail('');
+    setTimeout(() => {
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 3000);
+    }, 2500);
+  } catch (err) {
+    // Backend ne error diya (e.g. already subscribed, server down)
+    setSubscriptionStatus('error',err);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setIsAnimating(false);
+      setTimeout(() => setSubscriptionStatus(null), 300);
+    }, 2000);
+  }
+};
   return (
-    <section className="flex items-center justify-center bg-white">
+    <section className="flex items-center justify-center  pt-6">
       <div ref={sectionRef} className="reveal-section relative w-full max-w-3xl md:rounded-2xl overflow-hidden px-10 py-16 flex flex-col items-center text-center" style={{ background: "radial-gradient(ellipse at center, #3d0a1e 0%, #1a0610 60%, #0f0409 100%)" }}>
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(220,50,100,0.18) 0%, transparent 80%)" }}/>
         

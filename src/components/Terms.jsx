@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 import { FaFileSignature } from "react-icons/fa";
 import { GiGlobe } from "react-icons/gi";
 import { FiAlertTriangle } from "react-icons/fi";
-import { Link } from "react-router-dom";
+'use client';
+
+import Link from 'next/link';
 
 const Terms = () => {
   useEffect(() => {
@@ -21,7 +23,7 @@ const Terms = () => {
           Terms and Conditions
         </h1>
        <p className="text-xl  text-gray-800 mb-10 max-w-4xl mx-auto ">
-          Welcome to <span className="font-semibold text-[#F16D34]">Zentrix</span>.  
+          Welcome to <span className="font-semibold text-[#F16D34]">Glamstreet</span>.  
           By accessing or using our services, you agree to be bound by these Terms and Conditions.  
           Please read them carefully.
         </p>
@@ -57,7 +59,7 @@ const Terms = () => {
             Limitation of Liability
           </h2>
          <p className="text-lg  text-gray-800 mt-4 max-w-4xl mx-auto">
-            Zentrix shall not be held liable for any indirect, incidental, or consequential damages  
+            Glamstreet shall not be held liable for any indirect, incidental, or consequential damages  
             that may arise from the use or inability to use our services.
           </p>
         </div>
@@ -67,10 +69,10 @@ const Terms = () => {
           📅 Last updated: <span className="font-medium">August 22, 2025</span>.  
           For any questions, contact us at{" "}
           <Link
-            href="mailto:support@zentrix.com"
+            href="mailto:support@Glamstreet.com"
             className="text-[#F16D34] underline transition-colors duration-200"
           >
-            support@zentrix.com
+            support@Glamstreet.com
           </Link>.
         </p>
       </div>

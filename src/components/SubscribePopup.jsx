@@ -37,13 +37,13 @@ const SubscribePopup = ({ isOpen, onClose }) => {
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#292B97]  mb-4 transition-all"
+            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C2185B]  mb-4 transition-all"
             required
           />
           <button
             type="submit"
   disabled={loading}
-            className="w-full bg-[#292B97]  text-white py-3 rounded-full shadow-md hover:opacity-90 transition-all"
+            className="w-full bg-[#C2185B]  text-white py-3 rounded-full shadow-md hover:opacity-90 transition-all"
           >
            {loading ? "Subscribing..." : "Subscribe Now"}
           </button>

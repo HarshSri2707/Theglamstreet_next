@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 import { BsShieldCheck  } from "react-icons/bs";
 import { FiFileText } from "react-icons/fi";
 import { BiLock } from "react-icons/bi";
-import { Link } from "react-router-dom";
+'use client';
+
+import Link from 'next/link';
 
 const Privacy = () => {
   useEffect(() => {
@@ -21,7 +23,7 @@ const Privacy = () => {
           Privacy Policy
         </h1>
        <p className="text-xl  text-gray-800 mb-10 max-w-4xl mx-auto ">
-          At <span className="font-semibold text-[#F16D34]">Zentrix</span>, we value your privacy.  
+          At <span className="font-semibold text-[#F16D34]">Glamstreet</span>, we value your privacy.  
           This Privacy Policy explains how we collect, use, and protect your information.
         </p>
 
@@ -66,10 +68,10 @@ const Privacy = () => {
           📅 Last updated: <span className="font-medium">August 22, 2025</span>.  
           For more details, contact us at{" "}
           <Link
-            href="mailto:privacy@zentrix.com"
+            href="mailto:privacy@Glamstreet.com"
             className="text-[#F16D34] underline transition-colors duration-200"
           >
-            privacy@zentrix.com
+            privacy@Glamstreet.com
           </Link>.
         </p>
       </div>

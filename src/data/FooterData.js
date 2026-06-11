@@ -3,7 +3,7 @@ import { Fa6, FaLocationDot } from 'react-icons/fa6';
 
 export const footerData = {
   company: {
-    name: 'Zentrix',
+    name: 'Glamstreet',
     description: 'Leading digital marketing agency providing comprehensive solutions for modern businesses. We help brands grow through innovative digital strategies.',
     socialLinks: [
       { href: '#', icon: FaFacebook , label: 'Facebook' },
@@ -24,7 +24,7 @@ export const footerData = {
   ],
   contactInfo: [
     { icon: FaLocationDot , text: 'Mumbai, IN' },
-    { icon: FaMailBulk, text: 'hello@zentrix.media' },
+    { icon: FaMailBulk, text: 'hello@Glamstreet.media' },
   ],
   footerLinks: [
 
